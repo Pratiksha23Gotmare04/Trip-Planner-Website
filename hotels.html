@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Hotels | ANAVRIN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-sky-100 via-white to-indigo-100 text-gray-800">
+
+  <!-- NAVBAR -->
+  <header class="w-full sticky top-0 z-30 bg-white/80 backdrop-blur shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-bold">AN</div>
+        <span class="font-semibold text-lg tracking-tight">ANAVRIN</span>
+      </a>
+      <nav class="hidden sm:flex gap-6 text-sm text-gray-600">
+        <a href="index.html" class="hover:text-indigo-600 transition">Home</a>
+        <a href="hotels.html" class="hover:text-indigo-600 transition font-semibold text-indigo-600">All Hotels</a>
+        <a href="about.html" class="hover:text-indigo-600 transition">About</a>
+        <a href="contact.html" class="hover:text-indigo-600 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <section class="mb-8">
+      <h1 class="text-3xl font-bold mb-2">Explore All Hotels</h1>
+      <p class="text-gray-600">42+ premium hotels across India's top cities with ANAVRIN</p>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="bg-white/80 rounded-2xl shadow p-4 mb-8">
+      <h3 class="font-semibold mb-3">Filter hotels</h3>
+      <div class="grid md:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">City</label>
+          <select id="filterCity" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+            <option value="">All cities</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Goa">Goa</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Pune">Pune</option>
+            <option value="Udaipur">Udaipur</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Min Rating</label>
+          <select id="filterRating" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+            <option value="0">All ratings</option>
+            <option value="3.5">3.5+</option>
+            <option value="4.0">4.0+</option>
+            <option value="4.5">4.5+</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Max Price/Night</label>
+          <select id="filterPrice" class="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm">
+            <option value="999999">Any price</option>
+            <option value="3000">Under ₹3000</option>
+            <option value="5000">Under ₹5000</option>
+            <option value="8000">Under ₹8000</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button id="applyFilters" class="w-full py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+            Apply filters
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTELS GRID -->
+    <div id="hotelsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <script>
+    const HOTELS = [
+      {id:1,name:"Skyview Hotel",city:"Mumbai",rating:4.5,pricePerNight:3200,image:"https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Modern hotel near Bandra with sea-view rooms and rooftop pool.",amenities:["Free WiFi","Pool","Breakfast included","Parking"]},
+      {id:2,name:"Ocean Breeze Resort",city:"Goa",rating:4.7,pricePerNight:4500,image:"https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Beach-side resort with private access to the shore and shack cafe.",amenities:["Beach access","Bar","Airport pickup","Breakfast"]},
+      {id:3,name:"Pink Palace",city:"Jaipur",rating:4.3,pricePerNight:2800,image:"https://images.pexels.com/photos/2716390/pexels-photo-2716390.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Royal-style stay near Hawa Mahal with heritage interiors.",amenities:["Free WiFi","Breakfast","City tour desk"]},
+      {id:4,name:"Tech Hub Residency",city:"Bengaluru",rating:4.1,pricePerNight:2600,image:"https://images.pexels.com/photos/2581542/pexels-photo-2581542.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Business hotel in Electronic City with fast WiFi and meeting rooms.",amenities:["Free WiFi","Gym","Breakfast","Parking"]},
+      {id:5,name:"Connaught Comfort Inn",city:"Delhi",rating:3.9,pricePerNight:2200,image:"https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Central stay near Connaught Place, ideal for city exploration.",amenities:["Breakfast","Airport cab","Room service"]},
+      {id:6,name:"Marine Bay Suites",city:"Mumbai",rating:4.8,pricePerNight:5500,image:"https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Premium suites facing Marine Drive with infinity pool.",amenities:["Pool","Spa","Sea view","Breakfast"]},
+      {id:7,name:"Candolim Retreat",city:"Goa",rating:4.2,pricePerNight:3300,image:"https://images.pexels.com/photos/2581541/pexels-photo-2581541.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Boutique stay walking distance from Candolim beach.",amenities:["Free WiFi","Breakfast","Pool"]},
+      {id:8,name:"Airport Transit Hotel",city:"Delhi",rating:3.7,pricePerNight:1800,image:"https://images.pexels.com/photos/261395/pexels-photo-261395.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Budget-friendly hotel close to IGI Airport, perfect for layovers.",amenities:["Airport shuttle","Breakfast","Free WiFi"]},
+      {id:9,name:"Taj Gateway",city:"Mumbai",rating:4.6,pricePerNight:4200,image:"https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Iconic 5-star hotel near Gateway of India.",amenities:["Concierge","Fine dining","Spa","Sea view"]},
+      {id:10,name:"The Lalit Mumbai",city:"Mumbai",rating:4.4,pricePerNight:3800,image:"https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Contemporary luxury hotel in Vile Parle with Ayurvedic spa.",amenities:["Spa","Multi-cuisine dining","Gym","WiFi"]},
+      {id:25,name:"The Leela Palace Bengaluru",city:"Bengaluru",rating:4.8,pricePerNight:7500,image:"https://images.pexels.com/photos/3156198/pexels-photo-3156198.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Ultra-luxury palace hotel with contemporary design.",amenities:["Spa","Fine dining","Pool","Gym"]},
+      {id:40,name:"Taj Lake Palace",city:"Udaipur",rating:4.9,pricePerNight:9500,image:"https://images.pexels.com/photos/3915857/pexels-photo-3915857.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Iconic palace hotel in Lake Pichola.",amenities:["Lake","Fine dining","Spa","Boat rides"]},
+      {id:33,name:"Taj Falaknuma Palace",city:"Hyderabad",rating:4.8,pricePerNight:8000,image:"https://images.pexels.com/photos/3915857/pexels-photo-3915857.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Grand palace hotel overlooking Hyderabad.",amenities:["Palace","Fine dining","Spa","Pool"]},
+      {id:29,name:"The Oberoi Grand Kolkata",city:"Kolkata",rating:4.7,pricePerNight:4800,image:"https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=600",description:"Historic luxury hotel near Maidan.",amenities:["Pool","Spa","Fine dining","WiFi"]}
+    ];
+
+    const filterCity = document.getElementById("filterCity");
+    const filterRating = document.getElementById("filterRating");
+    const filterPrice = document.getElementById("filterPrice");
+    const applyFilters = document.getElementById("applyFilters");
+    const hotelsGrid = document.getElementById("hotelsGrid");
+
+    function renderHotels(hotels) {
+      hotelsGrid.innerHTML = "";
+      hotels.forEach(h => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden";
+        card.innerHTML = `
+          <div class="h-40 bg-cover bg-center" style="background-image:url('${h.image}')"></div>
+          <div class="p-3">
+            <div class="flex justify-between items-start gap-2 mb-1">
+              <div>
+                <p class="font-semibold text-sm">${h.name}</p>
+                <p class="text-xs text-gray-500">${h.city}</p>
+              </div>
+              <span class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">★ ${h.rating}</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-2 line-clamp-2">${h.description}</p>
+            <p class="font-semibold text-sm text-indigo-600">₹${h.pricePerNight.toLocaleString()} <span class="text-gray-500 text-xs">/night</span></p>
+            <button onclick="window.location.href='index.html'" class="w-full mt-2 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">
+              Book now
+            </button>
+          </div>
+        `;
+        hotelsGrid.appendChild(card);
+      });
+    }
+
+    applyFilters.addEventListener("click", () => {
+      const city = filterCity.value;
+      const minRating = parseFloat(filterRating.value);
+      const maxPrice = parseInt(filterPrice.value, 10);
+
+      const filtered = HOTELS.filter(h => 
+        (!city || h.city === city) &&
+        h.rating >= minRating &&
+        h.pricePerNight <= maxPrice
+      );
+
+      renderHotels(filtered);
+    });
+
+    renderHotels(HOTELS);
+  </script>
+</body>
+</html>

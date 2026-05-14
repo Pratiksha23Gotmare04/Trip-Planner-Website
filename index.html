@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ANAVRIN | Hotel Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* custom scroll */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4338ca; }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Animations */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-slideDown { animation: slideDown 0.6s ease-out; }
+    .animate-fadeIn { animation: fadeIn 0.8s ease-out; }
+    .animate-scaleIn { animation: scaleIn 0.5s ease-out; }
+    .animate-slideUp { animation: slideUp 0.6s ease-out; }
+    
+    /* Hover effects */
+    .hotel-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hotel-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+    
+    .city-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .city-card:hover {
+      transform: scale(1.05);
+    }
+    
+    .city-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .city-card:hover::after {
+      opacity: 1;
+    }
+    
+    /* Button effects */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-primary:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Stars animation */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    
+    .star { animation: twinkle 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 text-gray-800">
+
+  <!-- NAVBAR -->
+  <header class="w-full sticky top-0 z-30 bg-white/80 backdrop-blur-md shadow-sm border-b border-indigo-100 animate-slideDown">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 hover:opacity-80 transition">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-bold shadow-lg">
+          ✈
+        </div>
+        <span class="font-bold text-xl gradient-text">ANAVRIN</span>
+      </a>
+      <nav class="hidden sm:flex gap-8 text-sm">
+        <a href="#home" class="text-gray-600 hover:text-indigo-600 font-medium transition">Home</a>
+        <a href="#popular" class="text-gray-600 hover:text-indigo-600 font-medium transition">Popular</a>
+        <a href="#how" class="text-gray-600 hover:text-indigo-600 font-medium transition">How it works</a>
+      </nav>
+      <a href="login.jsp" class="px-4 py-2 rounded-full border-2 border-indigo-500 text-indigo-600 text-sm font-semibold hover:bg-indigo-50 transition duration-300 inline-block">
+        Sign in
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO + SEARCH -->
+  <main id="home" class="max-w-7xl mx-auto px-4 py-12">
+    <section class="grid md:grid-cols-2 gap-12 items-center mb-16 animate-slideUp">
+      <div>
+        <p class="text-sm font-bold text-indigo-600 mb-2 uppercase tracking-widest">✨ Plan. Book. Travel.</p>
+        <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4 gradient-text">
+          Your Smart Hotel Booking Platform
+        </h1>
+        <p class="text-lg text-gray-600 mb-6">
+          Discover 60+ premium hotels across India's finest cities. Compare, book, and travel with confidence.
+        </p>
+        <ul class="space-y-3 mb-6">
+          <li class="flex items-center gap-3 text-gray-700">
+            <span class="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">✓</span>
+            60+ handpicked hotels
+          </li>
+          <li class="flex items-center gap-3 text-gray-700">
+            <span class="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">✓</span>
+            Instant booking & real-time availability
+          </li>
+          <li class="flex items-center gap-3 text-gray-700">
+            <span class="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">✓</span>
+            Best price guarantee
+          </li>
+        </ul>
+      </div>
+
+      <!-- Search Card -->
+      <div class="glass rounded-3xl shadow-2xl p-8 border border-white/50 animate-scaleIn">
+        <h2 class="font-bold text-2xl mb-6 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 animate-pulse"></span>
+          Find Your Perfect Stay
+        </h2>
+        <form id="searchForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Destination</label>
+            <input id="cityInput" type="text" placeholder="Mumbai, Goa, Delhi, Jaipur, Bengaluru"
+                   class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition" required />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Check-in</label>
+              <input id="checkinInput" type="date"
+                     class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Check-out</label>
+              <input id="checkoutInput" type="date"
+                     class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition" required />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Guests</label>
+              <input id="guestsInput" type="number" min="1" value="2" 
+                     class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Budget ₹</label>
+              <input id="budgetInput" type="number" min="0" placeholder="Any budget"
+                     class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm transition" />
+            </div>
+          </div>
+          <button type="submit"
+                  class="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-bold hover:from-indigo-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition duration-300 btn-primary">
+            🔍 Search Hotels
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SEARCH RESULTS -->
+    <section id="resultsSection" class="hidden mb-16 animate-slideUp">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-3xl font-bold">Available stays in <span id="resultsCity" class="gradient-text"></span></h2>
+        <p id="resultsCount" class="text-lg text-gray-500 bg-gray-100 px-4 py-2 rounded-full"></p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs mb-6">
+        <span class="px-4 py-2 rounded-full bg-indigo-100 text-indigo-700 font-medium">⭐ Rating ≥ 3.5</span>
+        <span id="currentBudgetTag" class="px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-medium hidden"></span>
+      </div>
+      <div id="resultsList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- POPULAR CITIES -->
+    <section id="popular" class="mb-20">
+      <div class="mb-10">
+        <h2 class="text-4xl font-bold mb-3">Popular Destinations</h2>
+        <p class="text-lg text-gray-600">Explore India's most-loved cities</p>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="city-card bg-white rounded-2xl shadow-lg p-4 cursor-pointer">
+          <div class="h-32 rounded-xl bg-[url('https://www.bing.com/th/id/OIP.9b9MsphicrPINRvG2ubakgHaFq?w=248&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2')] bg-cover bg-center mb-4"></div>
+          <p class="font-bold text-lg">Mumbai</p>
+          <p class="text-gray-500 text-sm mb-2">City of Dreams</p>
+          <span class="inline-block px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">12 Hotels</span>
+        </div>
+        <div class="city-card bg-white rounded-2xl shadow-lg p-4 cursor-pointer">
+          <div class="h-32 rounded-xl bg-[url('https://images.pexels.com/photos/460376/pexels-photo-460376.jpeg?auto=compress&cs=tinysrgb&w=600')] bg-cover bg-center mb-4"></div>
+          <p class="font-bold text-lg">Goa</p>
+          <p class="text-gray-500 text-sm mb-2">Beach Paradise</p>
+          <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">12 Hotels</span>
+        </div>
+        <div class="city-card bg-white rounded-2xl shadow-lg p-4 cursor-pointer">
+          <div class="h-32 rounded-xl bg-[url('https://images.pexels.com/photos/784879/pexels-photo-784879.jpeg')] bg-cover bg-center mb-4"></div>
+          <p class="font-bold text-lg">Jaipur</p>
+          <p class="text-gray-500 text-sm mb-2">Pink City Heritage</p>
+          <span class="inline-block px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">12 Hotels</span>
+        </div>
+        <div class="city-card bg-white rounded-2xl shadow-lg p-4 cursor-pointer">
+          <div class="h-32 rounded-xl bg-[url('https://media.istockphoto.com/id/952457118/photo/bangalore.jpg?s=612x612&w=0&k=20&c=lq-rLO3MD7zeRX8wIAtaofxz6v81cQ1by6erDOxIJfQ=')] bg-cover bg-center mb-4"></div>
+          <p class="font-bold text-lg">Bengaluru</p>
+          <p class="text-gray-500 text-sm mb-2">Tech Hub</p>
+          <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">12 Hotels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="mb-20">
+      <div class="mb-10 text-center">
+        <h2 class="text-4xl font-bold mb-3">How ANAVRIN Works</h2>
+        <p class="text-lg text-gray-600">Book your perfect hotel in 3 simple steps</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition border-l-4 border-indigo-500">
+          <div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl font-bold mb-4">1</div>
+          <h3 class="text-xl font-bold mb-2">Search</h3>
+          <p class="text-gray-600">Enter your destination, dates, and budget. Filter from 60+ premium hotels.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition border-l-4 border-purple-500">
+          <div class="w-14 h-14 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-2xl font-bold mb-4">2</div>
+          <h3 class="text-xl font-bold mb-2">Compare</h3>
+          <p class="text-gray-600">View detailed hotel cards with ratings, photos, amenities, and real prices.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition border-l-4 border-pink-500">
+          <div class="w-14 h-14 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-2xl font-bold mb-4">3</div>
+          <h3 class="text-xl font-bold mb-2">Book</h3>
+          <p class="text-gray-600">Fill in your details and confirm. Instant booking with price summary!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOOKING MODAL -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden items-center justify-center animate-fadeIn">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full mx-4 p-8 relative animate-scaleIn">
+      <button id="modalCloseBtn" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+      <h3 class="text-2xl font-bold mb-1">Confirm Booking</h3>
+      <p id="modalHotelName" class="text-lg gradient-text mb-6 font-semibold"></p>
+
+      <form id="bookingForm" class="space-y-4 text-sm">
+        <input type="hidden" id="modalHotelId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2 uppercase">Check-in</label>
+            <input id="modalCheckin" type="date" class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2 uppercase">Check-out</label>
+            <input id="modalCheckout" type="date" class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2 uppercase">Guests</label>
+            <input id="modalGuests" type="number" min="1" value="2" class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-2 uppercase">Rooms</label>
+            <input id="modalRooms" type="number" min="1" value="1" class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm" required />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-2 uppercase">Full Name</label>
+          <input id="modalName" type="text" class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm" required />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-2 uppercase">Email</label>
+          <input id="modalEmail" type="email" class="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm" required />
+        </div>
+
+        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 border-l-4 border-indigo-500 rounded-xl p-4 text-sm">
+          <p class="font-bold text-gray-800 mb-2">Price Summary</p>
+          <p id="modalSummary" class="text-gray-700"></p>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold hover:from-indigo-700 hover:to-purple-700 shadow-lg transition btn-primary">
+          ✓ Confirm Booking
+        </button>
+      </form>
+
+      <div id="bookingSuccess" class="hidden text-center text-sm text-emerald-600 mt-4 p-4 bg-emerald-50 rounded-xl">
+        ✅ Booking confirmed! Check your email for details.
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // ---- fake "online" hotel dataset ----
+    const HOTELS = [
+      // MUMBAI (12 hotels)
+      {
+        id: 1,
+        name: "Skyview Hotel",
+        city: "Mumbai",
+        rating: 4.5,
+        pricePerNight: 3200,
+        image: "https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern hotel near Bandra with sea-view rooms and rooftop pool.",
+        amenities: ["Free WiFi", "Pool", "Breakfast included", "Parking"]
+      },
+      {
+        id: 2,
+        name: "Marine Bay Suites",
+        city: "Mumbai",
+        rating: 4.8,
+        pricePerNight: 5500,
+        image: "https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Premium suites facing Marine Drive with infinity pool.",
+        amenities: ["Pool", "Spa", "Sea view", "Breakfast"]
+      },
+      {
+        id: 3,
+        name: "Taj Gateway Mumbai",
+        city: "Mumbai",
+        rating: 4.6,
+        pricePerNight: 4200,
+        image: "https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Iconic 5-star hotel near Gateway of India.",
+        amenities: ["Concierge", "Fine dining", "Spa", "Sea view"]
+      },
+      {
+        id: 4,
+        name: "The Lalit Mumbai",
+        city: "Mumbai",
+        rating: 4.4,
+        pricePerNight: 3800,
+        image: "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary luxury hotel in Vile Parle with Ayurvedic spa.",
+        amenities: ["Spa", "Multi-cuisine dining", "Gym", "WiFi"]
+      },
+      {
+        id: 5,
+        name: "Radisson Blu Mumbai",
+        city: "Mumbai",
+        rating: 4.3,
+        pricePerNight: 3600,
+        image: "https://images.pexels.com/photos/2096582/pexels-photo-2096582.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Business hotel in Andheri with modern amenities.",
+        amenities: ["Conference rooms", "Gym", "Restaurant", "WiFi"]
+      },
+      {
+        id: 6,
+        name: "Westin Mumbai",
+        city: "Mumbai",
+        rating: 4.5,
+        pricePerNight: 4100,
+        image: "https://images.pexels.com/photos/2507039/pexels-photo-2507039.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel with wellness programs and fine dining.",
+        amenities: ["Wellness center", "Spa", "Restaurant", "Pool"]
+      },
+      {
+        id: 7,
+        name: "Oberoi Mumbai",
+        city: "Mumbai",
+        rating: 4.7,
+        pricePerNight: 5200,
+        image: "https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Iconic hotel near Marine Drive with world-class service.",
+        amenities: ["Pool", "Spa", "Fine dining", "Concierge"]
+      },
+      {
+        id: 8,
+        name: "ITC Grand Central Mumbai",
+        city: "Mumbai",
+        rating: 4.6,
+        pricePerNight: 4800,
+        image: "https://images.pexels.com/photos/2581541/pexels-photo-2581541.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Premium hotel near Central railway station.",
+        amenities: ["Restaurant", "Bar", "Gym", "WiFi"]
+      },
+      {
+        id: 9,
+        name: "JW Marriott Mumbai",
+        city: "Mumbai",
+        rating: 4.5,
+        pricePerNight: 4600,
+        image: "https://images.pexels.com/photos/261395/pexels-photo-261395.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel in Sakinaka with modern facilities.",
+        amenities: ["Pool", "Spa", "Restaurant", "Business center"]
+      },
+      {
+        id: 10,
+        name: "Four Seasons Mumbai",
+        city: "Mumbai",
+        rating: 4.9,
+        pricePerNight: 7500,
+        image: "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Ultra-luxury hotel with premium services.",
+        amenities: ["Concierge", "Fine dining", "Spa", "Sea view"]
+      },
+      {
+        id: 11,
+        name: "Hyatt Regency Mumbai",
+        city: "Mumbai",
+        rating: 4.4,
+        pricePerNight: 3900,
+        image: "https://images.pexels.com/photos/2699907/pexels-photo-2699907.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern business hotel near airport.",
+        amenities: ["Airport transfer", "Gym", "Restaurant", "WiFi"]
+      },
+      {
+        id: 12,
+        name: "Crown Plaza Mumbai",
+        city: "Mumbai",
+        rating: 4.2,
+        pricePerNight: 3500,
+        image: "https://images.pexels.com/photos/3915857/pexels-photo-3915857.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary hotel in business district.",
+        amenities: ["Business center", "Restaurant", "Gym", "WiFi"]
+      },
+
+      // GOA (12 hotels)
+      {
+        id: 13,
+        name: "Ocean Breeze Resort",
+        city: "Goa",
+        rating: 4.7,
+        pricePerNight: 4500,
+        image: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Beach-side resort with private access to the shore.",
+        amenities: ["Beach access", "Bar", "Airport pickup", "Breakfast"]
+      },
+      {
+        id: 14,
+        name: "Candolim Retreat",
+        city: "Goa",
+        rating: 4.2,
+        pricePerNight: 3300,
+        image: "https://images.pexels.com/photos/2581541/pexels-photo-2581541.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Boutique stay walking distance from Candolim beach.",
+        amenities: ["Free WiFi", "Breakfast", "Pool"]
+      },
+      {
+        id: 15,
+        name: "Taj Holiday Village Goa",
+        city: "Goa",
+        rating: 4.6,
+        pricePerNight: 5200,
+        image: "https://images.pexels.com/photos/2869499/pexels-photo-2869499.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Resort with private beach, water sports, and spa.",
+        amenities: ["Beach", "Water sports", "Spa", "Restaurant"]
+      },
+      {
+        id: 16,
+        name: "Baga Strand Resort",
+        city: "Goa",
+        rating: 4.1,
+        pricePerNight: 3100,
+        image: "https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Beachfront resort near Baga with lively nightlife.",
+        amenities: ["Beach access", "Bar", "Restaurant", "WiFi"]
+      },
+      {
+        id: 17,
+        name: "Palms Paradise Resort",
+        city: "Goa",
+        rating: 4.3,
+        pricePerNight: 3900,
+        image: "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Tropical resort with lush gardens and beach cabanas.",
+        amenities: ["Garden", "Beach", "Pool", "Spa"]
+      },
+      {
+        id: 18,
+        name: "Panjim Pousada",
+        city: "Goa",
+        rating: 4.0,
+        pricePerNight: 2400,
+        image: "https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Budget-friendly heritage stay with Portuguese charm.",
+        amenities: ["Heritage building", "Restaurant", "WiFi", "Parking"]
+      },
+      {
+        id: 19,
+        name: "Oberoi Goa",
+        city: "Goa",
+        rating: 4.5,
+        pricePerNight: 4800,
+        image: "https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury beachfront property with premium facilities.",
+        amenities: ["Beach", "Pool", "Fine dining", "Spa"]
+      },
+      {
+        id: 20,
+        name: "Marriott Goa",
+        city: "Goa",
+        rating: 4.4,
+        pricePerNight: 4200,
+        image: "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary hotel with beach views.",
+        amenities: ["Beach access", "Pool", "Restaurant", "Gym"]
+      },
+      {
+        id: 21,
+        name: "Hilton Goa",
+        city: "Goa",
+        rating: 4.3,
+        pricePerNight: 3800,
+        image: "https://images.pexels.com/photos/2096582/pexels-photo-2096582.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern resort with excellent amenities.",
+        amenities: ["Pool", "Restaurant", "Bar", "WiFi"]
+      },
+      {
+        id: 22,
+        name: "Sunburn Colva Beach",
+        city: "Goa",
+        rating: 4.2,
+        pricePerNight: 3500,
+        image: "https://images.pexels.com/photos/2507039/pexels-photo-2507039.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Beach resort with vibrant nightlife.",
+        amenities: ["Beach access", "Bar", "Restaurant", "Pool"]
+      },
+      {
+        id: 23,
+        name: "Vivanta Goa",
+        city: "Goa",
+        rating: 4.4,
+        pricePerNight: 4100,
+        image: "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury coastal resort with modern design.",
+        amenities: ["Pool", "Spa", "Restaurant", "WiFi"]
+      },
+      {
+        id: 24,
+        name: "Novotel Goa",
+        city: "Goa",
+        rating: 4.1,
+        pricePerNight: 3200,
+        image: "https://images.pexels.com/photos/2581542/pexels-photo-2581542.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern hotel with beach proximity.",
+        amenities: ["Pool", "Restaurant", "Gym", "WiFi"]
+      },
+
+      // JAIPUR (12 hotels)
+      {
+        id: 25,
+        name: "Pink Palace",
+        city: "Jaipur",
+        rating: 4.3,
+        pricePerNight: 2800,
+        image: "https://images.pexels.com/photos/2716390/pexels-photo-2716390.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Royal-style stay near Hawa Mahal with heritage interiors.",
+        amenities: ["Free WiFi", "Breakfast", "City tour desk"]
+      },
+      {
+        id: 26,
+        name: "Taj Rambagh Palace",
+        city: "Jaipur",
+        rating: 4.8,
+        pricePerNight: 8500,
+        image: "https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Ultra-luxury palace hotel with royal heritage.",
+        amenities: ["Palace", "Spa", "Fine dining", "Heritage tour"]
+      },
+      {
+        id: 27,
+        name: "Diggi Palace",
+        city: "Jaipur",
+        rating: 4.2,
+        pricePerNight: 3200,
+        image: "https://images.pexels.com/photos/2357529/pexels-photo-2357529.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Heritage hotel in walled city with traditional architecture.",
+        amenities: ["WiFi", "Restaurant", "Parking", "City tour"]
+      },
+      {
+        id: 28,
+        name: "Narain Niwas Palace",
+        city: "Jaipur",
+        rating: 4.5,
+        pricePerNight: 4500,
+        image: "https://images.pexels.com/photos/2699907/pexels-photo-2699907.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Historic palace hotel with gardens and traditional décor.",
+        amenities: ["Palace", "Garden", "Spa", "Restaurant"]
+      },
+      {
+        id: 29,
+        name: "Umaid Bhawan Palace",
+        city: "Jaipur",
+        rating: 4.7,
+        pricePerNight: 7200,
+        image: "https://images.pexels.com/photos/3915857/pexels-photo-3915857.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Majestic heritage palace with royal suites.",
+        amenities: ["Palace", "Fine dining", "Spa", "Pool"]
+      },
+      {
+        id: 30,
+        name: "Oberoi Jaipur",
+        city: "Jaipur",
+        rating: 4.6,
+        pricePerNight: 5000,
+        image: "https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel near City Palace.",
+        amenities: ["Pool", "Spa", "Fine dining", "Gym"]
+      },
+      {
+        id: 31,
+        name: "ITC Grand Jaipur",
+        city: "Jaipur",
+        rating: 4.5,
+        pricePerNight: 4800,
+        image: "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel with Mughal architecture.",
+        amenities: ["Restaurant", "Spa", "Pool", "WiFi"]
+      },
+      {
+        id: 32,
+        name: "Vivanta Jaipur",
+        city: "Jaipur",
+        rating: 4.4,
+        pricePerNight: 3900,
+        image: "https://images.pexels.com/photos/2507039/pexels-photo-2507039.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern luxury hotel near Ajmer Road.",
+        amenities: ["Pool", "Restaurant", "Spa", "WiFi"]
+      },
+      {
+        id: 33,
+        name: "Hilton Jaipur",
+        city: "Jaipur",
+        rating: 4.3,
+        pricePerNight: 3600,
+        image: "https://images.pexels.com/photos/2096582/pexels-photo-2096582.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Business hotel with modern amenities.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 34,
+        name: "Marriott Jaipur",
+        city: "Jaipur",
+        rating: 4.4,
+        pricePerNight: 4200,
+        image: "https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Premium hotel near Civil Lines.",
+        amenities: ["Pool", "Restaurant", "Gym", "WiFi"]
+      },
+      {
+        id: 35,
+        name: "Radisson Jaipur",
+        city: "Jaipur",
+        rating: 4.2,
+        pricePerNight: 3400,
+        image: "https://images.pexels.com/photos/2581541/pexels-photo-2581541.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary hotel with city views.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 36,
+        name: "Alsisar Haveli",
+        city: "Jaipur",
+        rating: 4.3,
+        pricePerNight: 3100,
+        image: "https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Heritage haveli in old city.",
+        amenities: ["WiFi", "Restaurant", "Parking", "City tours"]
+      },
+
+      // DELHI (12 hotels)
+      {
+        id: 37,
+        name: "Connaught Comfort Inn",
+        city: "Delhi",
+        rating: 3.9,
+        pricePerNight: 2200,
+        image: "https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Central stay near Connaught Place.",
+        amenities: ["Breakfast", "Airport cab", "Room service"]
+      },
+      {
+        id: 38,
+        name: "Airport Transit Hotel",
+        city: "Delhi",
+        rating: 3.7,
+        pricePerNight: 1800,
+        image: "https://images.pexels.com/photos/261395/pexels-photo-261395.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Budget-friendly hotel close to IGI Airport.",
+        amenities: ["Airport shuttle", "Breakfast", "Free WiFi"]
+      },
+      {
+        id: 39,
+        name: "The Oberoi New Delhi",
+        city: "Delhi",
+        rating: 4.7,
+        pricePerNight: 6500,
+        image: "https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel near New Delhi railway station.",
+        amenities: ["Spa", "Fine dining", "Business center", "Pool"]
+      },
+      {
+        id: 40,
+        name: "ITC Maurya",
+        city: "Delhi",
+        rating: 4.6,
+        pricePerNight: 5800,
+        image: "https://images.pexels.com/photos/2076808/pexels-photo-2076808.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Premium hotel with Dum Pukht restaurant.",
+        amenities: ["Fine dining", "Spa", "Pool", "WiFi"]
+      },
+      {
+        id: 41,
+        name: "Hilton New Delhi",
+        city: "Delhi",
+        rating: 4.3,
+        pricePerNight: 3900,
+        image: "https://images.pexels.com/photos/2696064/pexels-photo-2696064.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern hotel with excellent business facilities.",
+        amenities: ["Conference rooms", "Gym", "Restaurant", "WiFi"]
+      },
+      {
+        id: 42,
+        name: "The Lalit New Delhi",
+        city: "Delhi",
+        rating: 4.4,
+        pricePerNight: 4200,
+        image: "https://images.pexels.com/photos/2507039/pexels-photo-2507039.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary hotel with Ayurvedic spa.",
+        amenities: ["Spa", "Restaurant", "WiFi", "Parking"]
+      },
+      {
+        id: 43,
+        name: "Taj Palace Delhi",
+        city: "Delhi",
+        rating: 4.5,
+        pricePerNight: 5200,
+        image: "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel near India Gate.",
+        amenities: ["Pool", "Spa", "Fine dining", "Gym"]
+      },
+      {
+        id: 44,
+        name: "Vivanta Delhi",
+        city: "Delhi",
+        rating: 4.3,
+        pricePerNight: 3600,
+        image: "https://images.pexels.com/photos/2581541/pexels-photo-2581541.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern hotel in Dwarka.",
+        amenities: ["Pool", "Restaurant", "Gym", "WiFi"]
+      },
+      {
+        id: 45,
+        name: "Marriott Delhi",
+        city: "Delhi",
+        rating: 4.4,
+        pricePerNight: 4800,
+        image: "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Premium hotel near Gurugram border.",
+        amenities: ["Pool", "Spa", "Restaurant", "WiFi"]
+      },
+      {
+        id: 46,
+        name: "Radisson Delhi",
+        city: "Delhi",
+        rating: 4.2,
+        pricePerNight: 3400,
+        image: "https://images.pexels.com/photos/2096582/pexels-photo-2096582.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Business hotel near railway station.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 47,
+        name: "Novotel Delhi",
+        city: "Delhi",
+        rating: 4.1,
+        pricePerNight: 3200,
+        image: "https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary hotel near Airport.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 48,
+        name: "Pride Plaza Delhi",
+        city: "Delhi",
+        rating: 4.0,
+        pricePerNight: 2900,
+        image: "https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Budget luxury hotel near airport.",
+        amenities: ["Airport shuttle", "Restaurant", "WiFi", "Parking"]
+      },
+
+      // BENGALURU (12 hotels)
+      {
+        id: 49,
+        name: "Tech Hub Residency",
+        city: "Bengaluru",
+        rating: 4.1,
+        pricePerNight: 2600,
+        image: "https://images.pexels.com/photos/2581542/pexels-photo-2581542.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Business hotel in Electronic City with fast WiFi.",
+        amenities: ["Free WiFi", "Gym", "Breakfast", "Parking"]
+      },
+      {
+        id: 50,
+        name: "The Leela Palace Bengaluru",
+        city: "Bengaluru",
+        rating: 4.8,
+        pricePerNight: 7500,
+        image: "https://images.pexels.com/photos/3156198/pexels-photo-3156198.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Ultra-luxury palace hotel with contemporary design.",
+        amenities: ["Spa", "Fine dining", "Pool", "Gym"]
+      },
+      {
+        id: 51,
+        name: "ITC Gardenia Bengaluru",
+        city: "Bengaluru",
+        rating: 4.6,
+        pricePerNight: 5200,
+        image: "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Business hotel near Whitefield.",
+        amenities: ["Conference rooms", "Spa", "Fine dining", "WiFi"]
+      },
+      {
+        id: 52,
+        name: "Radisson Blu Bengaluru",
+        city: "Bengaluru",
+        rating: 4.4,
+        pricePerNight: 3800,
+        image: "https://images.pexels.com/photos/2096582/pexels-photo-2096582.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern hotel near Koramangala.",
+        amenities: ["Restaurant", "Bar", "Gym", "WiFi"]
+      },
+      {
+        id: 53,
+        name: "Westin Bengaluru",
+        city: "Bengaluru",
+        rating: 4.5,
+        pricePerNight: 4500,
+        image: "https://images.pexels.com/photos/2507039/pexels-photo-2507039.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Wellness-focused hotel with spa facilities.",
+        amenities: ["Spa", "Gym", "Pool", "Restaurant"]
+      },
+      {
+        id: 54,
+        name: "Oberoi Bengaluru",
+        city: "Bengaluru",
+        rating: 4.6,
+        pricePerNight: 5000,
+        image: "https://images.pexels.com/photos/1838640/pexels-photo-1838640.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Luxury hotel in central business district.",
+        amenities: ["Pool", "Spa", "Fine dining", "Gym"]
+      },
+      {
+        id: 55,
+        name: "Taj West End Bengaluru",
+        city: "Bengaluru",
+        rating: 4.5,
+        pricePerNight: 4800,
+        image: "https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Heritage luxury hotel in Bangalore.",
+        amenities: ["Pool", "Spa", "Restaurant", "WiFi"]
+      },
+      {
+        id: 56,
+        name: "Vivanta Bengaluru",
+        city: "Bengaluru",
+        rating: 4.3,
+        pricePerNight: 3600,
+        image: "https://images.pexels.com/photos/2581541/pexels-photo-2581541.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Modern hotel near MG Road.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 57,
+        name: "Marriott Bengaluru",
+        city: "Bengaluru",
+        rating: 4.4,
+        pricePerNight: 4200,
+        image: "https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Premium hotel near Whitefield.",
+        amenities: ["Pool", "Restaurant", "Gym", "WiFi"]
+      },
+      {
+        id: 58,
+        name: "Hilton Bengaluru",
+        city: "Bengaluru",
+        rating: 4.2,
+        pricePerNight: 3400,
+        image: "https://images.pexels.com/photos/1438761/pexels-photo-1438761.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Business hotel near airport.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 59,
+        name: "Novotel Bengaluru",
+        city: "Bengaluru",
+        rating: 4.1,
+        pricePerNight: 3200,
+        image: "https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Contemporary hotel in Tech Park.",
+        amenities: ["Restaurant", "Gym", "WiFi", "Parking"]
+      },
+      {
+        id: 60,
+        name: "Pride Plaza Bengaluru",
+        city: "Bengaluru",
+        rating: 4.0,
+        pricePerNight: 2800,
+        image: "https://images.pexels.com/photos/2699907/pexels-photo-2699907.jpeg?auto=compress&cs=tinysrgb&w=600",
+        description: "Budget luxury hotel near airport.",
+        amenities: ["Airport shuttle", "Restaurant", "WiFi", "Parking"]
+      }
+    ];
+
+    // Elements
+    const searchForm = document.getElementById("searchForm");
+    const resultsSection = document.getElementById("resultsSection");
+    const resultsCity = document.getElementById("resultsCity");
+    const resultsCount = document.getElementById("resultsCount");
+    const resultsList = document.getElementById("resultsList");
+    const currentBudgetTag = document.getElementById("currentBudgetTag");
+
+    const bookingModal = document.getElementById("bookingModal");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const bookingForm = document.getElementById("bookingForm");
+    const modalHotelName = document.getElementById("modalHotelName");
+    const modalHotelId = document.getElementById("modalHotelId");
+    const modalCheckin = document.getElementById("modalCheckin");
+    const modalCheckout = document.getElementById("modalCheckout");
+    const modalGuests = document.getElementById("modalGuests");
+    const modalRooms = document.getElementById("modalRooms");
+    const modalName = document.getElementById("modalName");
+    const modalEmail = document.getElementById("modalEmail");
+    const modalSummary = document.getElementById("modalSummary");
+    const bookingSuccess = document.getElementById("bookingSuccess");
+
+    // search handler
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const city = document.getElementById("cityInput").value.trim();
+      const checkin = document.getElementById("checkinInput").value;
+      const checkout = document.getElementById("checkoutInput").value;
+      const guests = document.getElementById("guestsInput").value;
+      const budget = document.getElementById("budgetInput").value;
+
+      if (!city || !checkin || !checkout) return;
+
+      const nights = calcNights(checkin, checkout);
+      if (nights <= 0) {
+        alert("Checkout date must be after check-in date.");
+        return;
+      }
+
+      const filtered = HOTELS.filter(h => {
+        const matchesCity = h.city.toLowerCase().includes(city.toLowerCase());
+        const matchesRating = h.rating >= 3.5;
+        const budgetValue = document.getElementById("budgetInput").value;
+        const matchesBudget = budgetValue === "" || budgetValue === "0" ? true : h.pricePerNight <= parseInt(budgetValue, 10);
+        return matchesCity && matchesRating && matchesBudget;
+      });
+
+      // update UI
+      resultsCity.textContent = city;
+      resultsCount.textContent = filtered.length + " hotel(s) found for " + nights + " night(s)";
+      currentBudgetTag.classList.add("hidden");
+      const budgetInput = document.getElementById("budgetInput").value;
+      if (budgetInput && budgetInput !== "0") {
+        currentBudgetTag.textContent = "Budget ≤ ₹" + budgetInput + "/night";
+        currentBudgetTag.classList.remove("hidden");
+      }
+
+      renderHotelCards(filtered, { nights, guests });
+      resultsSection.classList.remove("hidden");
+      window.location.hash = "#resultsSection";
+    });
+
+    function renderHotelCards(hotels, ctx) {
+      resultsList.innerHTML = "";
+      if (hotels.length === 0) {
+        resultsList.innerHTML = "<p class='text-sm text-gray-600 col-span-full'>No hotels match your filters.</p>";
+        return;
+      }
+
+      hotels.forEach(hotel => {
+        const total = hotel.pricePerNight * ctx.nights;
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden flex flex-col hotel-card";
+
+        card.innerHTML = `
+          <div class="h-36 bg-cover bg-center" style="background-image:url('${hotel.image}')"></div>
+          <div class="p-3 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div>
+                <p class="text-sm font-semibold">${hotel.name}</p>
+                <p class="text-xs text-gray-500">${hotel.city}</p>
+              </div>
+              <div class="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">★ ${hotel.rating}</div>
+            </div>
+            <p class="text-xs text-gray-600 mb-2 line-clamp-2">${hotel.description}</p>
+            <div class="flex flex-wrap gap-1 text-[10px] text-gray-600 mb-2">
+              ${hotel.amenities.slice(0,4).map(a => `<span class="px-2 py-0.5 bg-gray-100 rounded-full">${a}</span>`).join("")}
+            </div>
+            <div class="mt-auto flex items-center justify-between">
+              <div class="text-xs">
+                <p class="font-semibold text-gray-800">₹${hotel.pricePerNight.toLocaleString()} <span class="text-gray-500 text-[11px]">/night</span></p>
+                <p class="text-[11px] text-gray-500">Total ~ ₹${total.toLocaleString()}</p>
+              </div>
+              <div class="flex gap-1">
+                <button class="view-details px-2 py-1 rounded-full border border-gray-200 text-[11px] text-gray-700 hover:bg-gray-50" data-id="${hotel.id}">
+                  Details
+                </button>
+                <button class="book-now px-3 py-1 rounded-full bg-indigo-600 text-white text-[11px] hover:bg-indigo-700" data-id="${hotel.id}">
+                  Book
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        resultsList.appendChild(card);
+      });
+
+      // attach handlers
+      resultsList.querySelectorAll(".book-now").forEach(btn => {
+        btn.addEventListener("click", () => openBooking(parseInt(btn.dataset.id,10)));
+      });
+      resultsList.querySelectorAll(".view-details").forEach(btn => {
+        btn.addEventListener("click", () => openBooking(parseInt(btn.dataset.id,10), true));
+      });
+    }
+
+    function openBooking(hotelId, viewOnly = false) {
+      const hotel = HOTELS.find(h => h.id === hotelId);
+      if (!hotel) return;
+
+      modalHotelName.textContent = hotel.name;
+      modalHotelId.value = hotel.id;
+      modalCheckin.value = "";
+      modalCheckout.value = "";
+      modalGuests.value = 2;
+      modalRooms.value = 1;
+      modalName.value = "";
+      modalEmail.value = "";
+      modalSummary.innerHTML = `₹${hotel.pricePerNight.toLocaleString()} / night`;
+
+      if (viewOnly) {
+        modalCheckin.disabled = true;
+        modalCheckout.disabled = true;
+        modalGuests.disabled = true;
+        modalRooms.disabled = true;
+        modalName.disabled = true;
+        modalEmail.disabled = true;
+        bookingForm.querySelector("button[type=submit]").disabled = true;
+      } else {
+        modalCheckin.disabled = false;
+        modalCheckout.disabled = false;
+        modalGuests.disabled = false;
+        modalRooms.disabled = false;
+        modalName.disabled = false;
+        modalEmail.disabled = false;
+        bookingForm.querySelector("button[type=submit]").disabled = false;
+      }
+
+      bookingModal.classList.remove("hidden");
+      setTimeout(() => bookingModal.classList.add("animate-modal-in"), 10);
+    }
+
+    modalCloseBtn.addEventListener("click", () => {
+      bookingModal.classList.remove("animate-modal-in");
+      setTimeout(() => bookingModal.classList.add("hidden"), 300);
+    });
+
+    // booking form handler
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hotelId = modalHotelId.value;
+      const checkin = modalCheckin.value;
+      const checkout = modalCheckout.value;
+      const guests = modalGuests.value;
+      const rooms = modalRooms.value;
+      const name = modalName.value.trim();
+      const email = modalEmail.value.trim();
+
+      if (!hotelId || !checkin || !checkout || !name || !email) return;
+
+      const hotel = HOTELS.find(h => h.id === parseInt(hotelId, 10));
+      if (!hotel) return;
+
+      const total = hotel.pricePerNight * calcNights(checkin, checkout);
+
+      // show success message
+      bookingSuccess.classList.remove("hidden");
+      setTimeout(() => {
+        bookingSuccess.classList.add("opacity-0");
+        setTimeout(() => bookingSuccess.classList.add("hidden"), 300);
+      }, 2000);
+
+      // reset form
+      bookingForm.reset();
+      modalSummary.innerHTML = `₹${hotel.pricePerNight.toLocaleString()} / night`;
+      modalCheckin.disabled = false;
+      modalCheckout.disabled = false;
+      modalGuests.disabled = false;
+      modalRooms.disabled = false;
+      modalName.disabled = false;
+      modalEmail.disabled = false;
+      bookingForm.querySelector("button[type=submit]").disabled = false;
+    });
+
+    function calcNights(checkin, checkout) {
+      const diff = new Date(checkout) - new Date(checkin);
+      return diff > 0 ? Math.ceil(diff / (1000 * 60 * 60 * 24)) : 0;
+    }
+  </script>
+</body>
+</html>
